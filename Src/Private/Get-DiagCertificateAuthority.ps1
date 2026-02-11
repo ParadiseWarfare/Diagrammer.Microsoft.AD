@@ -1,4 +1,4 @@
-function Get-DiagCertificateAuthority {
+﻿function Get-DiagCertificateAuthority {
     <#
     .SYNOPSIS
         Function to diagram Microsoft Active Directory Certificate Authority.
@@ -42,16 +42,16 @@ function Get-DiagCertificateAuthority {
                                     $CALabel = $translate.caEntRootCA
                                 }
 
-                                $CARootNodes = Add-DiaHtmlNodeTable -ImagesObj $Images -inputObject ($CAInfo | Where-Object { $_.IsRoot }).CAName -Align "Center" -iconType "AD_Certificate" -ColumnSize 4 -IconDebug $IconDebug -MultiIcon -AditionalInfo ($CAInfo | Where-Object { $_.IsRoot }).AditionalInfo -FontSize 18 -TableBorderColor $Edgecolor
+                                $CARootNodes = Add-DiaHtmlNodeTable -Name "RootCANodes" -ImagesObj $Images -inputObject ($CAInfo | Where-Object { $_.IsRoot }).CAName -Align "Center" -iconType "AD_Certificate" -ColumnSize 4 -IconDebug $IconDebug -MultiIcon -AditionalInfo ($CAInfo | Where-Object { $_.IsRoot }).AditionalInfo -FontSize 18 -TableBorderColor $Edgecolor
 
-                                Node -Name "RootCA" -Attributes @{Label = (Add-DiaHtmlSubGraph -ImagesObj $Images -TableArray $CARootNodes -Align 'Center' -IconDebug $IconDebug -Label $CALabel -LabelPos "top" -TableStyle "dashed,rounded" -TableBorder "1" -ColumnSize 3 -IconType "AD_PKI_Logo" -FontColor $Fontcolor -FontSize 24 -FontBold -TableBorderColor $Edgecolor); shape = 'plain'; fillColor = 'transparent'; fontsize = 18; fontname = "Segoe Ui" }
+                                Node -Name "RootCA" -Attributes @{Label = (Add-DiaHtmlSubGraph -Name "RootCASubGraph" -ImagesObj $Images -TableArray $CARootNodes -Align 'Center' -IconDebug $IconDebug -Label $CALabel -LabelPos "top" -TableStyle "dashed,rounded" -TableBorder "1" -ColumnSize 3 -IconType "AD_PKI_Logo" -FontColor $Fontcolor -FontSize 24 -FontBold -TableBorderColor $Edgecolor); shape = 'plain'; fillColor = 'transparent'; fontsize = 18; fontname = "Segoe Ui" }
                             }
 
                             if ($CAInfo | Where-Object { $_.IsRoot -eq $false }) {
 
-                                $CASubordinateNodes = Add-DiaHtmlNodeTable -ImagesObj $Images -inputObject ($CAInfo | Where-Object { $_.IsRoot -eq $false }).CAName -Align "Center" -iconType "AD_Certificate" -ColumnSize 4 -IconDebug $IconDebug -MultiIcon -AditionalInfo ($CAInfo | Where-Object { $_.IsRoot -eq $false }).AditionalInfo -FontSize 18 -TableBorderColor $Edgecolor
+                                $CASubordinateNodes = Add-DiaHtmlNodeTable -Name "SubordinateCANodes" -ImagesObj $Images -inputObject ($CAInfo | Where-Object { $_.IsRoot -eq $false }).CAName -Align "Center" -iconType "AD_Certificate" -ColumnSize 4 -IconDebug $IconDebug -MultiIcon -AditionalInfo ($CAInfo | Where-Object { $_.IsRoot -eq $false }).AditionalInfo -FontSize 18 -TableBorderColor $Edgecolor
 
-                                Node -Name "SubordinateCA" -Attributes @{Label = (Add-DiaHtmlSubGraph -ImagesObj $Images -TableArray $CASubordinateNodes -Align 'Center' -IconDebug $IconDebug -Label $translate.caEntSubCA -LabelPos "top" -TableStyle "dashed,rounded" -TableBorder "1" -ColumnSize 3 -IconType "AD_PKI_Logo" -FontColor $Fontcolor -FontSize 24 -FontBold -TableBorderColor $Edgecolor); shape = 'plain'; fillColor = 'transparent'; fontsize = 18; fontname = "Segoe Ui" }
+                                Node -Name "SubordinateCA" -Attributes @{Label = (Add-DiaHtmlSubGraph -Name "SubordinateCASubGraph" -ImagesObj $Images -TableArray $CASubordinateNodes -Align 'Center' -IconDebug $IconDebug -Label $translate.caEntSubCA -LabelPos "top" -TableStyle "dashed,rounded" -TableBorder "1" -ColumnSize 3 -IconType "AD_PKI_Logo" -FontColor $Fontcolor -FontSize 24 -FontBold -TableBorderColor $Edgecolor); shape = 'plain'; fillColor = 'transparent'; fontsize = 18; fontname = "Segoe Ui" }
 
                             }
 
@@ -70,3 +70,5 @@ function Get-DiagCertificateAuthority {
     }
     end {}
 }
+
+

@@ -1,4 +1,4 @@
-function Get-DiagSiteInventory {
+﻿function Get-DiagSiteInventory {
     <#
     .SYNOPSIS
         Function to diagram Microsoft Active Directory Sites Inventory.
@@ -40,33 +40,33 @@ function Get-DiagSiteInventory {
 
                                     if ($SiteGroupOBJ.DomainControllers.DCsArray) {
 
-                                        $ChildDCsNodes = Add-DiaHtmlTable -ImagesObj $Images -Rows $SiteGroupOBJ.DomainControllers.DCsArray -Align 'Center' -ColumnSize 3 -IconDebug $IconDebug -TableStyle "dashed,rounded" -NoFontBold -FontSize 18
+                                        $ChildDCsNodes = Add-DiaHtmlTable -Name ("DCsTable_" + $SiteGroupOBJ.Name) -ImagesObj $Images -Rows $SiteGroupOBJ.DomainControllers.DCsArray -Align 'Center' -ColumnSize 3 -IconDebug $IconDebug -TableStyle "dashed,rounded" -NoFontBold -FontSize 18
 
-                                        $ChildDCsNodesSubgraph = Add-DiaHtmlSubGraph -ImagesObj $Images -TableArray $ChildDCsNodes -Align 'Center' -IconDebug $IconDebug -Label $translate.DomainControllers -LabelPos "top" -TableStyle "dashed,rounded" -TableBorder "1" -columnSize 3 -TableBorderColor "gray" -fontColor $Fontcolor -IconType "AD_DC" -fontSize 18
+                                        $ChildDCsNodesSubgraph = Add-DiaHtmlSubGraph -Name ("DCsSubGraph_" + $SiteGroupOBJ.Name) -ImagesObj $Images -TableArray $ChildDCsNodes -Align 'Center' -IconDebug $IconDebug -Label $translate.DomainControllers -LabelPos "top" -TableStyle "dashed,rounded" -TableBorder "1" -columnSize 3 -TableBorderColor "gray" -fontColor $Fontcolor -IconType "AD_DC" -fontSize 18
 
                                     } else {
 
-                                        $ChildDCsNodesSubgraph = Add-DiaHtmlSubGraph -ImagesObj $Images -TableArray $translate.NoSiteDC -Align 'Center' -IconDebug $IconDebug -Label $translate.DomainControllers -LabelPos "top" -TableStyle "dashed,rounded" -TableBorder "1" -columnSize 3 -TableBorderColor "gray" -fontColor $Fontcolor -IconType "AD_DC" -fontSize 22
+                                        $ChildDCsNodesSubgraph = Add-DiaHtmlSubGraph -Name ("DCsSubGraph_" + $SiteGroupOBJ.Name + "_NoDC") -ImagesObj $Images -TableArray $translate.NoSiteDC -Align 'Center' -IconDebug $IconDebug -Label $translate.DomainControllers -LabelPos "top" -TableStyle "dashed,rounded" -TableBorder "1" -columnSize 3 -TableBorderColor "gray" -fontColor $Fontcolor -IconType "AD_DC" -fontSize 22
                                     }
 
                                     if ($SiteGroupOBJ.Subnets.SubnetArray) {
 
-                                        $ChildSubnetsNodes = Add-DiaHtmlTable -ImagesObj $Images -Rows $SiteGroupOBJ.Subnets.SubnetArray -Align 'Center' -ColumnSize 3 -IconDebug $IconDebug -TableStyle "dashed,rounded" -NoFontBold -FontSize 18
+                                        $ChildSubnetsNodes = Add-DiaHtmlTable -Name ("SubnetsTable_" + $SiteGroupOBJ.Name) -ImagesObj $Images -Rows $SiteGroupOBJ.Subnets.SubnetArray -Align 'Center' -ColumnSize 3 -IconDebug $IconDebug -TableStyle "dashed,rounded" -NoFontBold -FontSize 18
 
-                                        $ChildSubnetsNodesSubgraph = Add-DiaHtmlSubGraph -ImagesObj $Images -TableArray $ChildSubnetsNodes -Align 'Center' -IconDebug $IconDebug -Label $translate.Subnets -LabelPos "top" -TableStyle "dashed,rounded" -TableBorder "1" -columnSize 3 -TableBorderColor "gray" -fontColor $Fontcolor -IconType "AD_Site_Subnet" -fontSize 22
+                                        $ChildSubnetsNodesSubgraph = Add-DiaHtmlSubGraph -Name ("SubnetsSubGraph_" + $SiteGroupOBJ.Name) -ImagesObj $Images -TableArray $ChildSubnetsNodes -Align 'Center' -IconDebug $IconDebug -Label $translate.Subnets -LabelPos "top" -TableStyle "dashed,rounded" -TableBorder "1" -columnSize 3 -TableBorderColor "gray" -fontColor $Fontcolor -IconType "AD_Site_Subnet" -fontSize 22
                                     } else {
 
-                                        $ChildSubnetsNodesSubgraph = Add-DiaHtmlSubGraph -ImagesObj $Images -TableArray $translate.NoSiteSubnet -Align 'Center' -IconDebug $IconDebug -Label $translate.Subnets -LabelPos "top" -TableStyle "dashed,rounded" -TableBorder "1" -columnSize 3 -TableBorderColor "gray" -fontColor $Fontcolor -IconType "AD_Site_Subnet" -fontSize 22
+                                        $ChildSubnetsNodesSubgraph = Add-DiaHtmlSubGraph -Name ("SubnetsSubGraph_" + $SiteGroupOBJ.Name + "_NoSubnet") -ImagesObj $Images -TableArray $translate.NoSiteSubnet -Align 'Center' -IconDebug $IconDebug -Label $translate.Subnets -LabelPos "top" -TableStyle "dashed,rounded" -TableBorder "1" -columnSize 3 -TableBorderColor "gray" -fontColor $Fontcolor -IconType "AD_Site_Subnet" -fontSize 22
                                     }
 
                                     $ChildSiteSubgraph = @()
 
                                     $ChildSiteSubgraph += $ChildDCsNodesSubgraph, $ChildSubnetsNodesSubgraph
 
-                                    $ChildSiteSubgraphArray += Add-DiaHtmlSubGraph -ImagesObj $Images -TableArray $ChildSiteSubgraph -Align 'Center' -IconType "AD_Site" -IconDebug $IconDebug -Label $SiteGroupOBJ.Name -LabelPos "top" -TableStyle "dashed,rounded" -TableBorder "1" -columnSize 3 -TableBorderColor "gray" -fontColor $Fontcolor -fontSize 22
+                                    $ChildSiteSubgraphArray += Add-DiaHtmlSubGraph -Name ("SiteSubGraph_" + $SiteGroupOBJ.Name) -ImagesObj $Images -TableArray $ChildSiteSubgraph -Align 'Center' -IconType "AD_Site" -IconDebug $IconDebug -Label $SiteGroupOBJ.Name -LabelPos "top" -TableStyle "dashed,rounded" -TableBorder "1" -columnSize 3 -TableBorderColor "gray" -fontColor $Fontcolor -fontSize 22
                                 }
 
-                                Node -Name "SitesTopology" -Attributes @{Label = (Add-DiaHtmlSubGraph -ImagesObj $Images -TableArray $ChildSiteSubgraphArray -Align 'Center' -IconDebug $IconDebug -Label $translate.Sites -LabelPos "top" -TableStyle "dashed,rounded" -TableBorder "1" -columnSize 3 -TableBorderColor "gray" -fontColor $Fontcolor -fontSize 22); shape = 'plain'; fillColor = 'transparent'; fontsize = 14; fontname = "Segoe Ui" }
+                                Node -Name "SitesTopology" -Attributes @{Label = (Add-DiaHtmlSubGraph -Name "SitesTopologySubGraph" -ImagesObj $Images -TableArray $ChildSiteSubgraphArray -Align 'Center' -IconDebug $IconDebug -Label $translate.Sites -LabelPos "top" -TableStyle "dashed,rounded" -TableBorder "1" -columnSize 3 -TableBorderColor "gray" -fontColor $Fontcolor -fontSize 22); shape = 'plain'; fillColor = 'transparent'; fontsize = 14; fontname = "Segoe Ui" }
 
                             } else {
                                 Node -Name NoSites -Attributes @{Label = $translate.NoSites; shape = "rectangle"; labelloc = 'c'; fixedsize = $true; width = "3"; height = "2"; fillColor = 'transparent'; penwidth = 0 }

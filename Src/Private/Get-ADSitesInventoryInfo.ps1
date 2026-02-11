@@ -40,12 +40,9 @@ function Get-ADSitesInventoryInfo {
                                 $SubnetArray += $SubnetName.Name
                             }
 
-                            # Used for Debug
-                            # $SubnetArray = @("192.168.5.0/24","192.168.4.0/24","192.168.3.0/24","192.168.7.0/24","192.168.9.0/24","192.168.10.0/24","192.168.1.0/24","192.168.19.0/24")
-
                             $SubnetTable += [PSCustomObject]@{
                                 Name = Remove-SpecialChar -String "$($Site.Name)SubNets" -SpecialChars '\-. '
-                                Label = (Add-DiaHtmlTable -ImagesObj $Images -Rows $SubnetArray -ColumnSize 3 -Align 'Center' -IconDebug $IconDebug)
+                                Label = (Add-DiaHtmlTable -Name ("SubnetTable_" + $Site.Name) -ImagesObj $Images -Rows $SubnetArray -ColumnSize 3 -Align 'Center' -IconDebug $IconDebug)
                                 SubnetArray = $SubnetArray
                             }
 
@@ -59,12 +56,9 @@ function Get-ADSitesInventoryInfo {
                                 $DCsArray += $Object.DNSHostName
                             }
 
-                            # Used for Debug
-                            # $DCsArray = @("Server-dc-01v","Server-dc-02v","Server-dc-03v","Server-dc-04v","Server-dc-05v","Server-dc-06v","Server-dc-07v","Server-dc-08v","Server-dc-09v","DC-Server-01v","DC-Server-02v","DC-Server-03v","DC-Server-04v")
-
                             $DCsTable += [PSCustomObject]@{
                                 Name = Remove-SpecialChar -String "$($Site.Name)DCs" -SpecialChars '\-. '
-                                Label = (Add-DiaHtmlTable -Rows $DCsArray -ColumnSize 3 -Align 'Center' -ImagesObj $Images -IconDebug $IconDebug)
+                                Label = (Add-DiaHtmlTable -Name ("DCTable_" + $Site.Name) -Rows $DCsArray -ColumnSize 3 -Align 'Center' -ImagesObj $Images -IconDebug $IconDebug)
                                 DCsArray = $DCsArray
                             }
 
